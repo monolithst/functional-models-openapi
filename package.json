@@ -1,6 +1,6 @@
 {
   "name": "functional-models-openapi",
-  "version": "3.0.3",
+  "version": "3.1.0",
   "description": "A library for Functional models for working with Openapi.",
   "type": "module",
   "main": "index.js",
