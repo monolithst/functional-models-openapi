@@ -1,6 +1,6 @@
 import { assert } from 'chai'
 import { z } from 'zod'
-import { 
+import {
   Model,
   PrimaryKeyUuidProperty,
   TextProperty,
@@ -16,7 +16,6 @@ import {
 } from 'functional-models'
 import { modelToOpenApi } from '../../src/libs'
 
-
 describe('/src/libs.ts', () => {
   describe('#modelToOpenApi()', () => {
     it('maps TextProperty to OpenAPI schema via model', () => {
@@ -25,23 +24,33 @@ describe('/src/libs.ts', () => {
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          field: TextProperty({ description: 'Description of the field', required: true, maxLength: 5, minLength: 2 }),
+          field: TextProperty({
+            description: 'Description of the field',
+            required: true,
+            maxLength: 5,
+            minLength: 2,
+          }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
         additionalProperties: false,
         properties: {
           id: { type: 'string' },
-          field: { type: 'string', description: 'Description of the field', maximum: 5, minimum: 2 },
+          field: {
+            type: 'string',
+            description: 'Description of the field',
+            maximum: 5,
+            minimum: 2,
+          },
         },
         required: ['id', 'field'],
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps IntegerProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'IntModels',
@@ -51,7 +60,7 @@ describe('/src/libs.ts', () => {
           field: IntegerProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -61,7 +70,7 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps BooleanProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'BoolModels',
@@ -71,7 +80,7 @@ describe('/src/libs.ts', () => {
           field: BooleanProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -81,7 +90,7 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps DateProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'DateModels',
@@ -91,7 +100,7 @@ describe('/src/libs.ts', () => {
           field: DateProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -101,7 +110,7 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps DatetimeProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'DatetimeModels',
@@ -111,7 +120,7 @@ describe('/src/libs.ts', () => {
           field: DatetimeProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -121,7 +130,7 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps EmailProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'EmailModels',
@@ -131,7 +140,7 @@ describe('/src/libs.ts', () => {
           field: EmailProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -141,27 +150,34 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps NumberProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'NumberModels',
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          myNumber: NumberProperty({ required: true, minValue: 5, maxValue: 10 }),
+          myNumber: NumberProperty({
+            required: true,
+            minValue: 5,
+            maxValue: 10,
+          }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
         additionalProperties: false,
-        properties: { id: { type: 'string' }, myNumber: { type: 'number', minimum: 5, maximum: 10 } },
+        properties: {
+          id: { type: 'string' },
+          myNumber: { type: 'number', minimum: 5, maximum: 10 },
+        },
         required: ['id', 'myNumber'],
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps ObjectProperty to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'ObjectModels',
@@ -171,7 +187,7 @@ describe('/src/libs.ts', () => {
           field: ObjectProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -181,14 +197,14 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps ModelReferenceProperty to OpenAPI schema via model', () => {
       const Ref = Model({
         pluralName: 'Refs',
         namespace: 'functional-models-orm-mcp-test',
         properties: { id: PrimaryKeyUuidProperty(), name: TextProperty({}) },
       })
-  
+
       const M = Model({
         pluralName: 'RefModels',
         namespace: 'functional-models-orm-mcp-test',
@@ -197,7 +213,7 @@ describe('/src/libs.ts', () => {
           ref: ModelReferenceProperty(() => Ref, { required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -207,7 +223,7 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('allows nullable for non-required ObjectProperty', () => {
       const M = Model({
         pluralName: 'NullableModels',
@@ -218,21 +234,24 @@ describe('/src/libs.ts', () => {
           requiredMeta: ObjectProperty({ required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       // Not required: should have nullable true
-      assert.deepEqual(actual.properties.meta, { type: 'object', nullable: true })
+      assert.deepEqual(actual.properties.meta, {
+        type: 'object',
+        nullable: true,
+      })
       // Required: should not have nullable
       assert.deepEqual(actual.properties.requiredMeta, { type: 'object' })
     })
-  
+
     it('parses complex model schema with nested objects, arrays, required and optional properties', () => {
       const Ref = Model({
         pluralName: 'RefsComplex',
         namespace: 'functional-models-orm-mcp-test',
         properties: { id: PrimaryKeyUuidProperty(), name: TextProperty({}) },
       })
-  
+
       const M = Model({
         pluralName: 'ComplexModels',
         namespace: 'functional-models-orm-mcp-test',
@@ -244,16 +263,15 @@ describe('/src/libs.ts', () => {
           nestedObject: ObjectProperty({
             description: 'nested object desc',
             required: true,
-            zod: z
-              .object({
-                nested: z.string().describe('inner desc'),
-                optionalNested: z.number().optional(),
-              })
+            zod: z.object({
+              nested: z.string().describe('inner desc'),
+              optionalNested: z.number().optional(),
+            }),
           }),
           ref: ModelReferenceProperty(() => Ref, { required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -276,10 +294,10 @@ describe('/src/libs.ts', () => {
         },
         required: ['id', 'title', 'counts', 'nestedObject', 'ref'],
       }
-  
+
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps ZodLiteral to OpenAPI schema via model', () => {
       const M = Model({
         pluralName: 'LiteralModels',
@@ -289,34 +307,37 @@ describe('/src/libs.ts', () => {
           lit: TextProperty({ zod: z.literal('X'), required: true }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
         additionalProperties: false,
-        properties: { id: { type: 'string' }, lit: { enum: ['X'], type: 'string' } },
+        properties: {
+          id: { type: 'string' },
+          lit: { enum: ['X'], type: 'string' },
+        },
         required: ['id', 'lit'],
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps ZodEnum and ZodNativeEnum to OpenAPI schema via model', () => {
       enum NativeE {
         A = 'a',
         B = 'b',
       }
-  
+
       const M = Model({
         pluralName: 'EnumModels',
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          regular: TextProperty({choices: Object.values(NativeE)}),
+          regular: TextProperty({ choices: Object.values(NativeE) }),
           en: TextProperty({ zod: z.enum(['ONE', 'TWO']), required: true }),
           nen: TextProperty({ zod: z.nativeEnum(NativeE) }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       const expected = {
         type: 'object',
@@ -331,33 +352,42 @@ describe('/src/libs.ts', () => {
       }
       assert.deepEqual(actual, expected)
     })
-  
+
     it('maps ZodUnion of string|number to string via model', () => {
       const M = Model({
         pluralName: 'UnionModels',
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          u: TextProperty({ zod: z.union([z.string(), z.number()]), required: true }),
+          u: TextProperty({
+            zod: z.union([z.string(), z.number()]),
+            required: true,
+          }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
       assert.deepEqual(actual.properties.u, { type: 'string' })
     })
-  
+
     it('maps ZodRecord to OpenAPI additionalProperties schema', () => {
       const M = Model({
         pluralName: 'RecordModels',
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          map: ObjectProperty({ zod: z.record(z.string(),z.number()), required: true }),
+          map: ObjectProperty({
+            zod: z.record(z.string(), z.number()),
+            required: true,
+          }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
-      assert.deepEqual(actual.properties.map, { type: 'object', additionalProperties: { type: 'number' } })
+      assert.deepEqual(actual.properties.map, {
+        type: 'object',
+        additionalProperties: { type: 'number' },
+      })
     })
 
     it('maps Array of integer numbers to OpenAPI integer items', () => {
@@ -366,12 +396,17 @@ describe('/src/libs.ts', () => {
         namespace: 'functional-models-orm-mcp-test',
         properties: {
           id: PrimaryKeyUuidProperty(),
-          arr: ArrayProperty({ zod: z.array(z.number().int()), required: true }),
+          arr: ArrayProperty({
+            zod: z.array(z.number().int()),
+            required: true,
+          }),
         },
       })
-  
+
       const actual = modelToOpenApi(M as any) as any
-      assert.deepEqual(actual.properties.arr, { type: 'array', items: { type: 'integer' },
+      assert.deepEqual(actual.properties.arr, {
+        type: 'array',
+        items: { type: 'integer' },
       })
     })
   })
